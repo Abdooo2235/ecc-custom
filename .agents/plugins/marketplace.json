@@ -1,7 +1,7 @@
 {
-  "name": "ecc",
+  "name": "ecc-custom",
   "interface": {
-    "displayName": "ECC"
+    "displayName": "ECC (custom fork)"
   },
   "plugins": [
     {
