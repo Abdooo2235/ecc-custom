@@ -8,11 +8,6 @@
         "fingerprint": "0d30f37d2148"
       },
       {
-        "id": "pre:powershell:gateguard-fact-force",
-        "description": "PowerShell fact-forcing gate: inspect destructive commands without running unrelated Bash-only preflight hooks",
-        "fingerprint": "63877b632223"
-      },
-      {
         "id": "pre:write:doc-file-warning",
         "description": "Doc file warning: warn about non-standard documentation files (exit code 0; warns only)",
         "fingerprint": "595406f864e2"
@@ -21,11 +16,6 @@
         "id": "pre:edit-write:suggest-compact",
         "description": "Suggest manual compaction at logical intervals",
         "fingerprint": "d99998a8f039"
-      },
-      {
-        "id": "pre:observe:continuous-learning",
-        "description": "Capture tool use observations for continuous learning",
-        "fingerprint": "17f73ac2a883"
       },
       {
         "id": "pre:governance-capture",
@@ -41,11 +31,6 @@
         "id": "pre:mcp-health-check",
         "description": "Check MCP server health before MCP tool execution and block unhealthy MCP calls",
         "fingerprint": "a68881c27a83"
-      },
-      {
-        "id": "pre:edit-write:gateguard-fact-force",
-        "description": "Fact-forcing gate: block first Edit/Write/MultiEdit per file and demand investigation (importers, data schemas, user instruction) before allowing",
-        "fingerprint": "32c4a312b4c2"
       }
     ],
     "PreCompact": [
