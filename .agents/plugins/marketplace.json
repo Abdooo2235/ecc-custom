@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "ecc",
-      "version": "2.2.3-custom.2",
+      "version": "2.2.3-custom.3",
       "source": {
         "source": "local",
         "path": "./"
@@ -18,5 +18,5 @@
       "category": "Productivity"
     }
   ],
-  "version": "2.2.3-custom.2"
+  "version": "2.2.3-custom.3"
 }
