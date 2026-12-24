@@ -20,12 +20,12 @@
       {
         "id": "pre:governance-capture",
         "description": "Capture governance events (secrets, policy violations, approval requests). Enable with ECC_GOVERNANCE_CAPTURE=1",
-        "fingerprint": "ffa978692652"
+        "fingerprint": "a4045595ac66"
       },
       {
         "id": "pre:config-protection",
         "description": "Block modifications to linter/formatter config files. Steers agent to fix code instead of weakening configs.",
-        "fingerprint": "2b2be80bbeb3"
+        "fingerprint": "49cbf959992b"
       },
       {
         "id": "pre:mcp-health-check",
