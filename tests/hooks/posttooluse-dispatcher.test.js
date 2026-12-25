@@ -140,7 +140,6 @@ function runTests() {
             'post:edit:design-quality-check',
             'post:edit:accumulator',
             'post:edit:console-warn',
-            'post:governance-capture',
             'post:session-activity-tracker',
             'post:ecc-metrics-bridge',
             'post:ecc-context-monitor'
@@ -149,22 +148,22 @@ function runTests() {
         },
         {
           tool: 'Write',
-          sync: ['post:edit:design-quality-check', 'post:edit:accumulator', 'post:governance-capture', 'post:session-activity-tracker', 'post:ecc-metrics-bridge', 'post:ecc-context-monitor'],
+          sync: ['post:edit:design-quality-check', 'post:edit:accumulator', 'post:session-activity-tracker', 'post:ecc-metrics-bridge', 'post:ecc-context-monitor'],
           async: ['post:quality-gate', 'post:observe:continuous-learning']
         },
         {
           tool: 'Bash',
-          sync: ['post:governance-capture', 'post:session-activity-tracker', 'post:ecc-metrics-bridge', 'post:ecc-context-monitor'],
+          sync: ['post:session-activity-tracker', 'post:ecc-metrics-bridge', 'post:ecc-context-monitor'],
           async: ['post:bash:dispatcher', 'post:observe:continuous-learning']
         },
         {
           tool: 'PowerShell',
-          sync: ['post:governance-capture', 'post:session-activity-tracker', 'post:ecc-metrics-bridge', 'post:ecc-context-monitor'],
+          sync: ['post:session-activity-tracker', 'post:ecc-metrics-bridge', 'post:ecc-context-monitor'],
           async: ['post:observe:continuous-learning']
         },
         {
           tool: 'powershell',
-          sync: ['post:governance-capture', 'post:session-activity-tracker', 'post:ecc-metrics-bridge', 'post:ecc-context-monitor'],
+          sync: ['post:session-activity-tracker', 'post:ecc-metrics-bridge', 'post:ecc-context-monitor'],
           async: ['post:observe:continuous-learning']
         },
         {
@@ -209,7 +208,6 @@ function runTests() {
         'post:edit:design-quality-check',
         'post:edit:accumulator',
         'post:edit:console-warn',
-        'post:governance-capture',
         'post:session-activity-tracker',
         'post:ecc-metrics-bridge',
         'post:ecc-context-monitor',

@@ -18,11 +18,6 @@
         "fingerprint": "d99998a8f039"
       },
       {
-        "id": "pre:governance-capture",
-        "description": "Capture governance events (secrets, policy violations, approval requests). Enable with ECC_GOVERNANCE_CAPTURE=1",
-        "fingerprint": "a4045595ac66"
-      },
-      {
         "id": "pre:config-protection",
         "description": "Block modifications to linter/formatter config files. Steers agent to fix code instead of weakening configs.",
         "fingerprint": "49cbf959992b"

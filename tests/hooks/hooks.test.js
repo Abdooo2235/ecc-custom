@@ -2774,11 +2774,10 @@ async function runTests() {
   else failed++;
 
   if (
-    test('hooks.json gives PowerShell dedicated GateGuard and governance routes', () => {
+    test('hooks.json gives PowerShell a dedicated GateGuard route', () => {
       const hooksPath = path.join(__dirname, '..', '..', 'hooks', 'hooks.json');
       const hooks = readHooksConfig(hooksPath);
       const powerShellRoutes = hooks.hooks.PreToolUse.filter(entry => entry.matcher === 'PowerShell');
-      const governanceRoute = hooks.hooks.PreToolUse.find(entry => entry.id === 'pre:governance-capture');
 
       assert.strictEqual(
         powerShellRoutes.length,
@@ -2798,11 +2797,6 @@ async function runTests() {
         powerShellRoutes[0].hooks[0].command.includes('scripts/hooks/gateguard-fact-force.js'),
         'PowerShell route should invoke GateGuard without Bash-only preflight hooks'
       );
-      assert.ok(governanceRoute, 'PreToolUse governance route should exist');
-      assert.ok(
-        governanceRoute.matcher.split('|').includes('PowerShell'),
-        'PreToolUse governance matcher should include PowerShell'
-      );
       assert.ok(
         hooks.hooks.PostToolUse.every(entry => entry.matcher === '.*'),
         'Top-level PostToolUse dispatchers should preserve current-main wildcard matchers'
@@ -2813,11 +2807,10 @@ async function runTests() {
   else failed++;
 
   if (
-    test('configured PowerShell routes enforce denial and emit redacted governance evidence', () => {
+    test('configured PowerShell routes enforce denial', () => {
       const root = path.join(__dirname, '..', '..');
       const hooks = readHooksConfig(path.join(root, 'hooks', 'hooks.json'));
       const gateRoute = hooks.hooks.PreToolUse.find(entry => entry.id === 'pre:powershell:gateguard-fact-force');
-      const governanceRoute = hooks.hooks.PreToolUse.find(entry => entry.id === 'pre:governance-capture');
       const stateDir = createTestDir();
       const command = 'Remove-Item -Force C:/private/configured-route-sentinel';
       const payload = JSON.stringify({
@@ -2850,22 +2843,6 @@ async function runTests() {
           'deny',
           'exact configured GateGuard command should deny destructive PowerShell'
         );
-
-        const governed = spawnSync(governanceRoute.hooks[0].command, {
-          cwd: root,
-          env: {
-            ...env,
-            ECC_GOVERNANCE_CAPTURE: '1',
-            CLAUDE_HOOK_EVENT_NAME: 'PreToolUse'
-          },
-          input: payload,
-          encoding: 'utf8',
-          shell: true,
-          timeout: 15000
-        });
-        assert.strictEqual(governed.status, 0, governed.stderr);
-        assert.ok(governed.stderr.includes('powershell.remove-item.force'));
-        assert.ok(!governed.stderr.includes(command), 'governance evidence should omit raw command text');
       } finally {
         cleanupTestDir(stateDir);
       }
